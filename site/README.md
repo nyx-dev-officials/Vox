@@ -40,15 +40,21 @@ npx serve site          # or: python3 -m http.server -d site 8080
 
 ## Deploy
 
-This folder is a Vercel project on its own:
+A Vercel project named **`vox`** (team `NYX`) is already linked to this repository with
+**Root Directory = `site`**, so any push to `main` that touches this folder is built and
+served as-is — no build step, no framework preset.
+
+The project has no deployment yet. Ship the first one from either place:
 
 ```bash
-vercel --cwd site --prod
+npx vercel --cwd site --prod   # from a clone, or
 ```
 
-Or in the Vercel dashboard: **New Project → import the repo → Root Directory `site` →
-Framework Preset `Other`**. `vercel.json` already sets the cache headers for fonts and
-images and `noopener`-safe defaults.
+**Vercel dashboard → vox → Deployments → Redeploy**, or push another commit to `main`
+once Git deployments are enabled for the project.
+
+`vercel.json` sets long-lived cache headers for `fonts/` and `img/`, plus
+`noopener`-safe defaults.
 
 ## Regenerating the images
 
