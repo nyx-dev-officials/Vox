@@ -40,13 +40,13 @@ jobs:
       TAG: ${{ github.event.inputs.label || github.ref_name }}
       IS_RELEASE: ${{ github.event_name == 'push' || inputs.release }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           submodules: recursive
           fetch-depth: 0
 
       - name: Set up JDK 21
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
           java-version: '21'
           distribution: 'temurin'
@@ -54,7 +54,7 @@ jobs:
       # Gradle user home, dependency cache and build cache persist between runs.
       # This is what makes an intermediate build minutes instead of half an hour.
       - name: Set up Gradle (with cache)
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
         with:
           cache-read-only: false
 
@@ -153,7 +153,7 @@ jobs:
 
       - name: Upload test APKs
         if: env.IS_RELEASE != 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: vox-${{ env.TAG }}-test-apks
           path: out/*.apk
